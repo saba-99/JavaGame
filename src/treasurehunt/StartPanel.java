@@ -14,6 +14,7 @@ public class StartPanel extends JPanel {
 
         setLayout(null);
         setBackground(navybg);
+        setPreferredSize(new Dimension(800, 608));
         setBounds(0, 0, PANEL_WIDTH, PANEL_HEIGHT);
 
         int titlewidth = 640;
@@ -37,7 +38,8 @@ public class StartPanel extends JPanel {
     button.setFocusable(false);
     button.setBounds(buttonX, 270, buttonwidth, buttonheight);
 button.addActionListener(e -> {
-    JOptionPane.showMessageDialog(null, "Welcome to Treasure Hunt!");
+    Level level1 = new Level1();
+    Frame.showPanel(new GamePanel(Frame, level1));
 
 });
         add(button);

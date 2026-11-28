@@ -9,16 +9,17 @@ public class GameFrame extends JFrame {
         this.setTitle("Treasure Hunt");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setSize(800, 600);
-        this.setBackground(Color.white);
         this.setLayout(null);
         this.setLocationRelativeTo(null);
-
-        StartPanel StartPanel = new StartPanel(this);
-        this.add(StartPanel);
+        showPanel(new StartPanel(this));
+       this.pack();
         this.setVisible(true);
 
 
     }
-
+public void showPanel(JPanel panel) {
+        this.setContentPane(panel);
+        this.revalidate();
+        this.repaint();
+}
 }
