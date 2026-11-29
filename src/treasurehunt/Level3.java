@@ -31,7 +31,7 @@ public class Level3 extends Level {
 
     private static final int TILE = 32;
 
-    // The key is on column 3, row 16
+
     private static final int KEY_X = 3 * TILE;
     private static final int KEY_Y = 16 * TILE;
 
