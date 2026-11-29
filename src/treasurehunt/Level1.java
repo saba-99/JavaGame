@@ -60,4 +60,8 @@ private void loadImages(){
              }
          }
      }
+    @Override
+    public Level getNextLevel() {
+        return new Level2();
+    }
  }

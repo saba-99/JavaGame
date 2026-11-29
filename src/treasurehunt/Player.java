@@ -41,7 +41,7 @@ public class Player {
             int newX = x + dx;
             int newY = y + dy;
 
-            // Check boundaries
+
             if (newX >= 32 && newX <= panelWidth - 32&&
                     newY >= 32 && newY <= panelHeight - 32) {
 
@@ -59,6 +59,10 @@ public class Player {
                 g.fillRect(x, y, SIZE, SIZE);
             }
         }
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
         public int getX() {
             return x;
         }

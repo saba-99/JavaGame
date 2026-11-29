@@ -62,6 +62,26 @@ public void loadTreasureSprite() {
                 player.getY() == treasureY;
     }
 
+    public boolean isWall(int x, int y) {
+        return false;
+    }
+
+
+    public void update() {
+    }
+
+    public boolean isPlayerCaught(Player player) {
+        return false;
+    }
+
+
+    public void drawExtras(Graphics g) {
+    }
+
+
+    public Level getNextLevel() {
+        return null;
+    }
     public int getLevelNumber() {
         return levelNumber;
     }
