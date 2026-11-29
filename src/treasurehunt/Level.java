@@ -79,6 +79,8 @@ public void loadTreasureSprite() {
     }
 
 
+    public void onPlayerMoved(Player player) {
+    }
     public Level getNextLevel() {
         return null;
     }

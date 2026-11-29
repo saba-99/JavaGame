@@ -113,4 +113,8 @@ public class Level2 extends Level {
     public void drawExtras(Graphics g) {
         guard.draw(g);
     }
+    @Override
+    public Level getNextLevel() {
+        return new Level3();
+    }
 }

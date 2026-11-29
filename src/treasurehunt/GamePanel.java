@@ -69,9 +69,16 @@ public class GamePanel extends JPanel {
         player.move(dx, dy, getWidth(), getHeight());
 
 
+
         if (level.isWall(player.getX(), player.getY())) {
             player.setPosition(oldX, oldY);
         }
+
+        if (level.isWall(player.getX(), player.getY())) {
+            player.setPosition(oldX, oldY);
+        }
+
+        level.onPlayerMoved(player);
 
         if (level.isTreasureCollected(player)) {
             completed = true;
