@@ -2,46 +2,60 @@ package treasurehunt;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 public class StartPanel extends JPanel {
 
-    public static final int PANEL_WIDTH = 800;
-    public static final int PANEL_HEIGHT = 600;
-    private static final Color navybg = Color.decode("#000050");
-    private static final Color lightOrange = Color.decode("#FFA525");
+    private final JLabel title;
+    private final JLabel message;
+    private final JButton startButton;
 
-    public StartPanel(GameFrame Frame) {
+    public StartPanel(GameFrame frame) {
 
         setLayout(null);
-        setBackground(navybg);
-        setPreferredSize(new Dimension(800, 608));
-        setBounds(0, 0, PANEL_WIDTH, PANEL_HEIGHT);
+        setBackground(new Color(0, 0, 80));
 
-        int titlewidth = 640;
-        int titleheight = 80;
-        int titleX = (PANEL_WIDTH - titlewidth) / 2;
+        title = new JLabel("TREASURE HUNT", SwingConstants.CENTER);
+        title.setFont(new Font("DialogInput", Font.BOLD, 56));
+        title.setForeground(Color.YELLOW);
+        add(title);
+        message = new JLabel("Find the treasure in every level!", SwingConstants.CENTER);
+        message.setFont(new Font("DialogInput", Font.PLAIN, 22));
+        message.setForeground(Color.WHITE);
+        add(message);
+        startButton = new JButton("Start");
+        startButton.setFont(new Font("DialogInput", Font.BOLD, 18));
+        startButton.setBackground(Color.ORANGE);
+        startButton.setForeground(Color.BLACK);
+        startButton.setFocusPainted(false);
+        add(startButton);
 
-        JLabel title = new JLabel("Treasure Hunt", SwingConstants.CENTER);
-        title.setForeground(lightOrange);
-        title.setFont(new Font("DialogInput", Font.BOLD, titleheight));
-    title.setBounds(titleX, 140, titlewidth, titleheight);
-    add(title);
+        startButton.addActionListener(e -> {
+            frame.showPanel(new GamePanel(frame, new Level1()));
+        });
 
-    int buttonwidth = 220;
-    int buttonheight = 50;
-    int buttonX = (PANEL_WIDTH - buttonwidth) / 2;
-    JButton button = new JButton("Start");
-    button.setFont(new Font("DialogInput", Font.BOLD, buttonheight));
-    button.setForeground(lightOrange);
-    button.setBackground(navybg);
-    button.setBorderPainted(false);
-    button.setFocusable(false);
-    button.setBounds(buttonX, 270, buttonwidth, buttonheight);
-button.addActionListener(e -> {
-    Level level1 = new Level1();
-    Frame.showPanel(new GamePanel(Frame, level1));
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                layoutComponents();
+            }
+        });
+    }
 
-});
-        add(button);
+    private void layoutComponents() {
+        int w = getWidth();
+        int h = getHeight();
+
+        int titleH = 80;
+        int msgH = 40;
+        int btnW = 200;
+        int btnH = 50;
+
+        int startY = h / 2 - 120;
+
+        title.setBounds(0, startY, w, titleH);
+        message.setBounds(0, startY + titleH + 10, w, msgH);
+        startButton.setBounds((w - btnW) / 2, startY + titleH + msgH + 40, btnW, btnH);
     }
 }

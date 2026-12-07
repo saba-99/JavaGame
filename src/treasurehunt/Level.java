@@ -74,7 +74,9 @@ public void loadTreasureSprite() {
         return false;
     }
 
+public void reset (){
 
+}
     public void drawExtras(Graphics g) {
     }
 

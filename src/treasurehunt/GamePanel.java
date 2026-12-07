@@ -84,15 +84,13 @@ public class GamePanel extends JPanel {
             completed = true;
             gameTimer.stop();
 
-            JOptionPane.showMessageDialog(this, "You collected the treasure!");
-
             Level next = level.getNextLevel();
             if (next != null) {
-                frame.showPanel(new GamePanel(frame, next));
+                frame.showPanel(new LevelPanel(frame, next));
             } else {
-                JOptionPane.showMessageDialog(this, "You finished all levels!");
+               frame.showPanel(new AllLevelsClearedPanel(frame));
             }
-            return;
+
         }
 
         checkGuard();
@@ -103,12 +101,10 @@ public class GamePanel extends JPanel {
         if (completed || !level.isPlayerCaught(player)) {
             return;
         }
-
+        completed = true;
         gameTimer.stop();
-        JOptionPane.showMessageDialog(this, "The guard caught you! Back to the start.");
-        player.setPosition(level.getStartX(), level.getStartY());
-        gameTimer.start();
-        repaint();
+
+       frame.showPanel(new caughtPanel(frame, level));
     }
 
     @Override
@@ -116,10 +112,10 @@ public class GamePanel extends JPanel {
 
         super.paintComponent(g);
         level.drawMap(g, getWidth(), getHeight(), MOVE);
-        player.draw(g);
+
         level.drawTreasure(g, player.getSize());
         level.drawExtras(g);
-
+        player.draw(g);
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 20));
         g.drawString("LEVEL " + level.getLevelNumber(), 20, 30);

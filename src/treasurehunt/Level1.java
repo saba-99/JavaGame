@@ -45,16 +45,12 @@ private void loadImages(){
                  int y = row * tileSize;
 
                  if (sandSprite != null) {
-                     g.drawImage(sandSprite, x, y,
-                             tileSize, tileSize, null);
+                     g.drawImage(sandSprite, x, y, tileSize, tileSize, null);
                  }
 
-                 if (row == 0 || row == rows - 1 ||
-                         col == 0 || col == columns - 1) {
+                 if (row == 0 || row == rows - 1 || col == 0 || col == columns - 1) {
 
-                     if (bushSprite != null) {
-                         g.drawImage(bushSprite, x, y,
-                                 tileSize, tileSize, null);
+                     if (bushSprite != null) {g.drawImage(bushSprite, x, y,tileSize, tileSize, null);
                      }
                  }
              }

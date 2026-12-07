@@ -14,12 +14,14 @@ public class Guard {
     private final int y;
     private final int leftX;
     private final int rightX;
+    private final int startX;
     private int direction = 1;
 
     private BufferedImage sprite;
 
     public Guard(int startX, int y, int leftX, int rightX) {
         this.x = startX;
+        this.startX = startX;
         this.y = y;
         this.leftX = leftX;
         this.rightX = rightX;
@@ -49,11 +51,14 @@ public class Guard {
             direction = 1;
         }
     }
-
+    public void reset() {
+        x = startX;
+        direction = 1;
+    }
 
     public boolean catches(Player player) {
-        return Math.abs(player.getX() - x) <= SIZE
-                && Math.abs(player.getY() - y) <= SIZE;
+        return Math.abs(player.getX() - x) < SIZE
+                && Math.abs(player.getY() - y) < SIZE;
     }
 
     public void draw(Graphics g) {

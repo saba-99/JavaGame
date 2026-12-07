@@ -30,15 +30,10 @@ public class Level3 extends Level {
     };
 
     private static final int TILE = 32;
-
-
     private static final int KEY_X = 3 * TILE;
     private static final int KEY_Y = 16 * TILE;
-
     private boolean hasKey = false;
-
     private Guard guard;
-
     private BufferedImage sandSprite;
     private BufferedImage bushSprite;
     private BufferedImage keySprite;
@@ -156,6 +151,7 @@ public class Level3 extends Level {
     public boolean isPlayerCaught(Player player) {
         return guard.catches(player);
     }
+
     @Override
     public void drawExtras(Graphics g) {
         guard.draw(g);
@@ -172,4 +168,12 @@ public class Level3 extends Level {
         g.setFont(new Font("Arial", Font.BOLD, 20));
         g.drawString("Key: " + (hasKey ? "Yes" : "No"), 150, 30);
     }
+
+@Override
+public void reset() {
+    hasKey = false;
+    guard.reset();
+}
+
+
 }

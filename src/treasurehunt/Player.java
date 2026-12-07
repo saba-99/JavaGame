@@ -10,12 +10,8 @@ public class Player {
 
         private int x;
         private int y;
-
         private BufferedImage sprite;
-
-
         private final int SIZE = 32;
-
         public Player(int x, int y) {
 
             this.x = x;
@@ -42,8 +38,8 @@ public class Player {
             int newY = y + dy;
 
 
-            if (newX >= 32 && newX <= panelWidth - 32&&
-                    newY >= 32 && newY <= panelHeight - 32) {
+            if (newX >= 32 && newX <= panelWidth - 64&&
+                    newY >= 32 && newY <= panelHeight - 64) {
 
                 x = newX;
                 y = newY;
